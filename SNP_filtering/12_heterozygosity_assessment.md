@@ -144,7 +144,7 @@ ggsave(
 )
 ```
 
-![Observed heterozygosity versus minor allele frequency](figures/12_maf_vs_heterozygosity_cutoff_comparison.png)
+![Observed heterozygosity versus minor allele frequency](Trials/T02_MAF_split/figures/PA_12_maf_vs_heterozygosity_cutoff_comparison.png)
 
 The red curve represents expected heterozygosity under diploid Hardy–Weinberg equilibrium, calculated as `2p(1-p)`.
 
@@ -278,11 +278,11 @@ This modification resolved the duplicate row-name and allele-column identificati
 
 ### Neutral dataset
 
-![Neutral MAF versus observed heterozygosity](figures/Neutral_12_maf_vs_heterozygosity.png)
+![Neutral MAF versus observed heterozygosity](Trials/T02_MAF_split/figures/PA_12_MAF005_maf_vs_heterozygosity.png)
 
 ### Adaptive dataset
 
-![Adaptive MAF versus observed heterozygosity](figures/Adaptive_12_maf_vs_heterozygosity.png)
+![Adaptive MAF versus observed heterozygosity](Trials/T02_MAF_split/figures/PA_12_MAF001_maf_vs_heterozygosity.png)
 
 The plots show the distribution of observed heterozygote frequencies relative to global MAF.
 
@@ -302,7 +302,7 @@ The final Adaptive threshold of 0.75 was evaluated separately after the initial 
 
 An earlier heterozygosity assessment was conducted on the original MAF ≥0.01 dataset containing 595,806 SNPs, before the allele-balance threshold was revised from 0.25 to 0.30.
 
-![Original heterozygosity assessment](figures/12_maf_vs_heterozygosity_cutoff_comparison.png)
+![Original heterozygosity assessment](Trials/T02_MAF_split/figures/PA_12_maf_vs_heterozygosity_cutoff_comparison.png)
 
 This assessment was superseded by the separate Neutral and Adaptive analyses.
 

@@ -78,7 +78,7 @@ ggsave(
 )
 ```
 
-![Mapping-quality ratio distribution after allele-balance filtering](figures/11_mapping_quality_ratio.png)
+![Mapping-quality ratio distribution after allele-balance filtering](Trials/T02_MAF_split/figures/PA_11_mapping_quality_ratio.png)
 
 The dashed red lines indicate the acceptable mapping-quality ratio range of **0.75–1.25**. Ratios near 1 indicate similar mapping qualities for reads supporting reference and alternate alleles.
 

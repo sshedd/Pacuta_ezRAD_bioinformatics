@@ -19,7 +19,17 @@ Compare MAF ≥0.01 and ≥0.05 branches through SNP thinning, using the T01 sha
 AB025 on MAF001 retained 628,402 SNPs; subsequent mapping quality filtering retained 595,806. The revised AB030 pathway was used instead. Unthinned datasets were retained. HWE significance filtering was not applied.
 
 ## Figures
-Existing figures will be relocated here in the figure migration step.
+![PA 10 allele balance distribution](figures/PA_10_allele_balance_distribution.png)
+
+![PA 11 mapping quality ratio](figures/PA_11_mapping_quality_ratio.png)
+
+![PA 12 maf vs heterozygosity cutoff comparison](figures/PA_12_maf_vs_heterozygosity_cutoff_comparison.png)
+
+![PA 12 MAF001 maf vs heterozygosity](figures/PA_12_MAF001_maf_vs_heterozygosity.png)
+
+![PA 12 MAF005 maf vs heterozygosity](figures/PA_12_MAF005_maf_vs_heterozygosity.png)
+
+The allele-balance and mapping-quality plots are historical assessments; exact branch provenance remains to be verified. The cutoff-comparison plot is an earlier assessment before AB030.
 
 ## Decision
 Carry both branches into T03. The branches differ in FHET thresholds as well as MAF, so their outcomes cannot be attributed solely to MAF.

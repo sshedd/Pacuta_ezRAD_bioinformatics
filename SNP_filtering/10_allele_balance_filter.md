@@ -49,7 +49,7 @@ ggplot(ab, aes(x = AB)) +
   theme_classic()
 ```
 
-![Allele-balance distribution before filtering](figures/10_allele_balance_distribution.png)
+![Allele-balance distribution before filtering](Trials/T02_MAF_split/figures/PA_10_allele_balance_distribution.png)
 
 ## 10.2. Evaluate the allele-balance filter
 
