@@ -17,7 +17,7 @@ The resulting `04_site_missingness_258ind.lmiss` file contained the proportion o
 
 ### Visualizing the Distribution
 
-![Site missingness histogram after removing five individuals](figures/04_site_missingness_258ind.png)
+![Site missingness histogram after removing five individuals](Trials/T01_Initial_filtering/figures/PA_04_site_missingness_258ind.png)
 
 | Maximum site missingness | Minimum completeness | SNPs retained | Percentage retained |
 |---|---|---:|---:|

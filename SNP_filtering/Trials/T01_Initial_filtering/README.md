@@ -17,7 +17,13 @@ Establish the initial SNP dataset using 70% site completeness and global MAF ≥
 | [07 — MAF ≥0.01](../../07_global_maf_assessment.md) | 879,199 | 258 |
 
 ## Figures
-Existing figures will be relocated here in the figure migration step.
+![03 top20 individual missingness](figures/PA_03_top20_individual_missingness.png)
+
+![04 site missingness 258ind](figures/PA_04_site_missingness_258ind.png)
+
+![06 site mean depth 258ind site70 mac2](figures/PA_06_site_mean_depth_258ind_site70_mac2.png)
+
+![07 maf distribution](figures/PA_07_maf_distribution.png)
 
 ## Decision
 Stopped after step 07. T02 compares two MAF thresholds using the shared MAC-filtered input.

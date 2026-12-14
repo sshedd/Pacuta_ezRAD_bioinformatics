@@ -35,7 +35,7 @@ ggplot(depth, aes(MEAN_DEPTH)) +
   ) +
   theme_classic()
 ```
-![Mean site depth distribution](figures/06_site_mean_depth_258ind_site70_mac2.png)
+![Mean site depth distribution](Trials/T01_Initial_filtering/figures/PA_06_site_mean_depth_258ind_site70_mac2.png)
 
 The frequency polygon revealed a strong peak at relatively low mean sequencing depth and a long tail containing a small number of exceptionally high-depth SNPs.
 

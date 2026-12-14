@@ -63,7 +63,7 @@ ggplot(maf, aes(x = MAF)) +
   theme_classic()
 ```
 
-![Global minor allele frequency distribution](figures/07_maf_distribution.png)
+![Global minor allele frequency distribution](Trials/T01_Initial_filtering/figures/PA_07_maf_distribution.png)
 
 ## 07.4. Compare candidate global MAF thresholds
 
@@ -160,7 +160,7 @@ Four candidate global MAF thresholds were compared.
 | 0.03 | 624,857 | 707,539 | 46.90% |
 | 0.05 | 536,457 | 795,939 | 40.26% |
 
-![Global MAF distribution](figures/07_maf_distribution.png)
+![Global MAF distribution](Trials/T01_Initial_filtering/figures/PA_07_maf_distribution.png)
 
 ## Original filtering decision
 
