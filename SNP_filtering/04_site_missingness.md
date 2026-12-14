@@ -1,3 +1,5 @@
+> **Trial results:** See [T01 — Initial filtering](Trials/T01_Initial_filtering/README.md) and [T05 — SC0875, MAF001](Trials/T05_SC0875_MAF001/README.md) for filtering outcomes, figures and decisions. The commands and methodological notes below retain the original analysis context.
+
 ### 4: Assessing site missingness
 
 The updated dataset contained **258 individuals and 8,933,146 SNPs**.
