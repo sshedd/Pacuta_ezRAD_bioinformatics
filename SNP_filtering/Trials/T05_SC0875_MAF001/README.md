@@ -24,7 +24,7 @@ Compared with T01 (1,334,122 SNPs at step 04), the stricter site completeness th
 Pending.
 
 ## Decision
-Continue filtering and assess technical replicates before selecting a dataset. Sample ID corrections are in progress separately.
+Continue filtering and assess technical replicates before selecting a dataset.
 
 
 [Filtering workflow](../../../Filtering_diagram.md)
