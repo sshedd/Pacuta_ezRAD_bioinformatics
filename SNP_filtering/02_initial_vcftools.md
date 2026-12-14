@@ -1,3 +1,5 @@
+> **Trial results:** See [T01 — Initial filtering](Trials/T01_Initial_filtering/README.md) for filtering outcomes, figures and decisions. The commands and methodological notes below retain the original analysis context.
+
 ## 2. Initial VCFtools
 
 Following successful completion of the initial BCFtools stage, apply the following filters from the ezRAD analysis document:
