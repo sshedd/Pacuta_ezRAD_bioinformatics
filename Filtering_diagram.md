@@ -1,6 +1,8 @@
 
 # Pocillopora acuta — ezRAD SNP Filtering Workflow
 
+Trial labels describe analytical history, not final dataset selection. T02 branches from the shared MAC-filtered dataset; T05 branches from the 258-sample dataset before site completeness filtering. MAF branches also differ in FHET thresholds. Sample ID corrections are in progress.
+
 ```mermaid
 flowchart TD
 
@@ -8,11 +10,11 @@ flowchart TD
     BC["01 — Initial BCFtools<br/>17,907,986 SNPs"]
     VC["02 — Initial VCFtools<br/>8,933,146 SNPs"]
     IND["03 — Individual missingness assessment"]
-    REM["04a — Remove 5 samples<br/>258 samples retained"]
-    SITE["04b — Site completeness ≥70%<br/>1,334,122 SNPs"]
+    REM["03 — Remove 5 samples<br/>258 samples retained"]
+    SITE["T01 — 04 Site completeness ≥70%<br/>1,334,122 SNPs"]
     MAC["05 — Global MAC ≥2<br/>1,332,396 SNPs"]
     DEP["06 — Mean site depth assessment<br/>No additional filtering"]
-    SPLIT{"07 — Global MAF"}
+    SPLIT{"T02 — 07 Global MAF"}
 
     RAW --> BC --> VC --> IND --> REM --> SITE --> MAC --> DEP --> SPLIT
 
@@ -20,9 +22,10 @@ flowchart TD
     OLD263 -.-> OLD_SITE["✕ Original completeness assessment<br/>95%: 41,854<br/>90%: 119,552<br/>80%: 613,206<br/>70%: 1,256,391<br/>50%: 2,388,252"]
     OLD_SITE -.-> REM
 
+    DEP -.-> OLDMAF
     DEP -.-> MINDEP["✕ Additional minimum mean depth filter<br/>Not applied"]
 
-    SPLIT -.-> OLDMAF["✕ Original MAF 0.01-only approach<br/>Revised to two parallel datasets"]
+    OLDMAF["T01 endpoint — MAF 0.01<br/>879,199 SNPs; trial stopped here"]
 
     SPLIT --> M5["MAF ≥0.05<br/>536,457 SNPs"]
     SPLIT --> M1["MAF ≥0.01<br/>879,199 SNPs"]
@@ -50,26 +53,31 @@ flowchart TD
     MQ5 -.-> HWE["✕ HWE significance filtering<br/>Not applied"]
     MQ1 -.-> HWE
 
-    H5 --> T5["16 — Physical thinning ≥1000 bp<br/>68,038 SNPs | 258 samples"]
-    H1 --> T1["16 — Physical thinning ≥1000 bp<br/>72,291 SNPs | 258 samples"]
+    H5 --> T5["13 — Physical thinning ≥1000 bp<br/>68,038 SNPs | 258 samples"]
+    H1 --> T1["13 — Physical thinning ≥1000 bp<br/>72,291 SNPs | 258 samples"]
 
     H5 -.-> U5["Unthinned MAF 0.05 dataset<br/>Preserved"]
     H1 -.-> U1["Unthinned MAF 0.01 dataset<br/>Preserved"]
 
-    T5 --> I565["17 — Individual missingness ≤65%<br/>68,038 SNPs | 246 samples"]
-    T5 --> I550["17 — Individual missingness ≤50%<br/>68,038 SNPs | 237 samples"]
+    T5 --> I565["14 — Individual missingness ≤65%<br/>68,038 SNPs | 246 samples"]
+    T5 --> I550["14 — Individual missingness ≤50%<br/>68,038 SNPs | 237 samples"]
 
-    T1 --> I165["17 — Individual missingness ≤65%<br/>72,291 SNPs | 246 samples"]
-    T1 --> I150["17 — Individual missingness ≤50%<br/>72,291 SNPs | 236 samples"]
+    T1 --> I165["14 — Individual missingness ≤65%<br/>72,291 SNPs | 246 samples"]
+    T1 --> I150["14 — Individual missingness ≤50%<br/>72,291 SNPs | 236 samples"]
 
-    I565 --> REVIEW["Dataset comparison and selection<br/>Final selection pending"]
+    I565 --> REVIEW["T03 — Dataset comparison<br/>Final selection pending"]
     I550 --> REVIEW
     I165 --> REVIEW
     I150 --> REVIEW
 
-    REVIEW -.-> TR["Technical replicate assessment<br/>IBS and neighbor-joining trees<br/>Final decisions pending"]
+    REVIEW -.-> TR["T03 — IBS neighbor-joining trees<br/>✕ TR clustering unsatisfactory"]
 
-    TR -.-> RECHECK["Reassess sample-dependent filters<br/>MAC, MAF and site completeness"]
+    TR --> KING["T04 — KING kinship assessment<br/>✕ TR clustering unsatisfactory"]
+    KING -.-> S875
+    REM --> S875["T05 — 04 Site completeness ≥87.5%<br/>240,001 SNPs | 258 samples"]
+    S875 --> MAC875["05 — MAC ≥2<br/>239,616 SNPs"]
+    MAC875 -.-> NEXT875["06–14 pending<br/>MAF001; AB030; FHET075; THIN1000 planned"]
+    NEXT875 -.-> RECHECK["Reassess sample-dependent filters<br/>MAC, MAF and site completeness"]
 
     RECHECK -.-> FINALQC["Final dataset quality assessment"]
     FINALQC -.-> SPECIES["Species identification"]
@@ -86,8 +94,11 @@ flowchart TD
     class RAW,BC,VC,IND,REM,SITE,MAC,DEP,SPLIT shared
     class M5,D5,B5,AB5,MQ5,H5,T5 maf005
     class M1,D1,B1,AB1,MQ1,H1,T1 maf001
-    class OLD263,OLD_SITE,MINDEP,OLDMAF,OLDAB,OLDMQ,HWE rejected
+    class OLD263,OLD_SITE,MINDEP,OLDAB,OLDMQ,HWE,TR,KING rejected
+    class OLDMAF alternative
+    class S875,MAC875 maf001
+    class NEXT875 pending
     class U5,U1,I565,I550,I165,I150 alternative
-    class REVIEW,TR,RECHECK,FINALQC,SPECIES,POP,GEA pending
+    class REVIEW,RECHECK,FINALQC,SPECIES,POP,GEA pending
 ```
 
