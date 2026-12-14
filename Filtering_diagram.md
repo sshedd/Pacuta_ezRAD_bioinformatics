@@ -1,7 +1,7 @@
 
 # Pocillopora acuta — ezRAD SNP Filtering Workflow
 
-Trial labels describe analytical history, not final dataset selection. T02 branches from the shared MAC-filtered dataset; T05 branches from the 258-sample dataset before site completeness filtering. MAF branches also differ in FHET thresholds. Sample ID corrections are in progress.
+Trial labels describe analytical history, not final dataset selection. T02 branches from the shared MAC-filtered dataset; T05 branches from the 258-sample dataset before site completeness filtering. MAF branches also differ in FHET thresholds.
 
 ```mermaid
 flowchart TD
