@@ -1,3 +1,5 @@
+> **Trial results:** See [T01 — Initial filtering](Trials/T01_Initial_filtering/README.md) for filtering outcomes, figures and decisions. The commands and methodological notes below retain the original analysis context.
+
 ### 2. Assess Individual Missingness
 
 **Important:** All 263 coral samples are being retained throughout SNP
