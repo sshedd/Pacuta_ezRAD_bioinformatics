@@ -1,3 +1,5 @@
+> **Trial results:** See [T01 — Initial filtering](Trials/T01_Initial_filtering/README.md) and [T05 — SC0875, MAF001](Trials/T05_SC0875_MAF001/README.md) for filtering outcomes, figures and decisions. The commands and methodological notes below retain the original analysis context.
+
 ## Post-Individual-Removal MAC Reassessment
 
 Following removal of five individuals with ≥90% missing genotypes and application of the 70% site-completeness threshold, the resulting VCF contained **258 individuals and 1,334,122 SNPs**.
