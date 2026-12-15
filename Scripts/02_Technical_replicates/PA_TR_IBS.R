@@ -14,22 +14,17 @@ expected_n <- c(258,258,256,246)
 expected_snp <- c(126096,12976,12976,12976)
 stopifnot(all(file.exists(file.path(trial_dir,vcfs))))
 
-# Use the established TR grouping rule and explicit exclusions.
-# Read sample IDs from the actual pre-thinning VCF.
-ids <- system2("bcftools",c("query","-l",shQuote(file.path(trial_dir,vcfs[[1]]))),stdout=TRUE)
-stopifnot(is.null(attr(ids,"status")),length(ids)==expected_n[1],!anyDuplicated(ids))
-not_TR <- c("193_PA012","370_PA013","267_PA02","358_PA02",
-            "307_PA01","266_PA012","307_PA02")
-assignments <- data.frame(sample=ids,
-  group=sub("^([0-9]+_PA[0-9]{2})[0-9]*$","\\1",ids))
-assignments <- subset(assignments,!sample %in% not_TR)
-counts <- table(assignments$group)
-assignments <- subset(assignments,group %in% names(counts[counts>=2]))
+# Read the verified master technical replicate assignments.
+group_file <- file.path(data_root,"PA_verified_TR_groups.tsv")
+stopifnot(file.exists(group_file))
+groups <- read.delim(group_file,colClasses="character",check.names=FALSE)
+stopifnot(all(c("Sample","Group") %in% names(groups)))
+assignments <- data.frame(sample=trimws(groups$Sample),group=trimws(groups$Group))
+stopifnot(nrow(assignments)>0,!anyNA(assignments),
+          all(nzchar(assignments$sample)),all(nzchar(assignments$group)),
+          !anyDuplicated(assignments$sample),all(table(assignments$group)>=2))
 assignments <- assignments[order(assignments$group,assignments$sample),]
-stopifnot(nrow(assignments)>0,!anyDuplicated(assignments$sample))
 print(assignments)
-write.table(assignments,file.path(trial_dir,"PA_TR_T05_group_assignments.tsv"),
-            sep="\t",row.names=FALSE,quote=FALSE)
 group_map <- setNames(assignments$group,assignments$sample)
 group_names <- sort(unique(assignments$group))
 palette <- setNames(grDevices::hcl.colors(length(group_names),"Dark 3"),group_names)
