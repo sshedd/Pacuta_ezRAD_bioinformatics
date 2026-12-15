@@ -62,40 +62,68 @@ make_tree <- function(i) {
   dimnames(mat) <- list(ibs$sample.id,ibs$sample.id)
   stopifnot(all(is.finite(mat)))
   tree <- nj(as.dist(1-mat))
-  tree <- ladderize(tree)
   write.tree(tree,paste0(prefix,"_IBS.nwk"))
   write.csv(mat,paste0(prefix,"_IBS_matrix.csv"))
   tip_group <- unname(group_map[tree$tip.label])
-  tip_col <- unname(palette[tip_group])
-  tip_col[is.na(tip_col)] <- "grey65"
-  edge_col <- rep("grey65",nrow(tree$edge))
+  counts <- table(tip_group)
+  is_tr <- !is.na(tip_group) & tip_group %in% names(counts[counts >= 2])
+  tip_col <- rep("grey50",Ntip(tree))
+  tip_col[is_tr] <- palette[tip_group[is_tr]]
+  edge_col <- rep("grey70",nrow(tree$edge))
+  edge_width <- rep(1,nrow(tree$edge))
   terminal <- which(tree$edge[,2]<=Ntip(tree))
-  edge_col[terminal] <- tip_col[tree$edge[terminal,2]]
-  list(tree=tree,tip_col=tip_col,edge_col=edge_col,
-       title=paste0("Trial 05 - ",label,"\n",format(ns,big.mark=",")," SNP records | ",length(ids)," individuals"),
+  tip_indices <- tree$edge[terminal,2]
+  edge_col[terminal] <- tip_col[tip_indices]
+  edge_width[terminal] <- ifelse(is_tr[tip_indices],3,1)
+  idx <- which(upper.tri(mat),arr.ind=TRUE)
+  pairs <- data.frame(Sample1=rownames(mat)[idx[,1]],Sample2=colnames(mat)[idx[,2]],IBS=mat[idx])
+  pairs$Distance <- 1-pairs$IBS
+  g1 <- unname(group_map[pairs$Sample1])
+  g2 <- unname(group_map[pairs$Sample2])
+  pairs$Technical_replicates <- !is.na(g1) & !is.na(g2) & g1==g2
+  write.csv(pairs[order(pairs$Distance),],paste0(prefix,"_IBS_pairs.csv"),row.names=FALSE)
+  print(subset(pairs,Technical_replicates))
+  print(summary(pairs$IBS))
+  branches <- tree$edge.length
+  stats <- data.frame(Dataset=label,Individuals=length(ids),SNPs_used=length(ibs$snp.id),
+    Total_pairs=nrow(pairs),IBS_equal_1=sum(pairs$IBS==1),
+    IBS_ge_0999=sum(pairs$IBS>=.999),IBS_ge_099=sum(pairs$IBS>=.99),
+    IBS_ge_095=sum(pairs$IBS>=.95),Missing_IBS=sum(is.na(pairs$IBS)),
+    Total_branches=length(branches),Negative_branches=sum(branches<0),
+    Zero_branches=sum(branches==0),Near_zero_branches=sum(abs(branches)<1e-8),
+    Mean_branch_length=mean(branches),Median_branch_length=median(branches),
+    Maximum_branch_length=max(branches))
+  png(paste0(prefix,"_IBS_histogram.png"),width=10,height=6,units="in",res=300)
+  hist(pairs$IBS,breaks=200,main=paste("Trial 05 - Pairwise IBS -",label),
+       xlab="Identity by State (IBS)",ylab="Number of sample pairs",col="steelblue",border="white")
+  dev.off()
+  list(tree=tree,tip_col=tip_col,edge_col=edge_col,edge_width=edge_width,
+       tip_fonts=ifelse(is_tr,2,1),stats=stats,
+       title=paste0("Trial 05 - ",label,"\n",format(length(ibs$snp.id),big.mark=",")," SNPs | ",length(ids)," individuals"),
        prefix=prefix)
 }
-draw_tree <- function(x,cex=.45) {
+draw_tree <- function(x,cex=.65) {
   plot(x$tree,type="phylogram",tip.color=x$tip_col,edge.color=x$edge_col,
-       edge.width=ifelse(x$edge_col=="grey65",.7,2),cex=cex,
+       edge.width=x$edge_width,font=x$tip_fonts,cex=cex,
        main=x$title,no.margin=FALSE)
-  add.scale.bar(cex=.7)
+  axisPhylo()
 }
 results <- lapply(seq_along(vcfs),make_tree)
 names(results) <- names(vcfs)
+write.csv(do.call(rbind,lapply(results,function(x) x$stats)),file.path(trial_dir,"PA_TR_T05_IBS_summary.csv"),row.names=FALSE)
 for(x in results) {
   png(paste0(x$prefix,"_IBS.png"),width=12,height=20,units="in",res=300)
-  par(mar=c(2,1,4,1))
+  par(mar=c(4,1,4,1))
   draw_tree(x)
   dev.off()
 }
 png(file.path(trial_dir,"PA_TR_T05_IBS_comparison.png"),width=24,height=32,units="in",res=200)
-par(mfrow=c(2,2),mar=c(2,1,4,1))
+par(mfrow=c(2,2),mar=c(4,1,4,1))
 for(x in results) draw_tree(x,cex=.38)
 dev.off()
 write.table(data.frame(group=group_names,color=unname(palette)),file.path(trial_dir,"PA_TR_T05_group_colors.tsv"),sep="\t",row.names=FALSE,quote=FALSE)
 if(interactive()) {
-  par(mfrow=c(1,1),mar=c(2,1,4,1))
+  par(mfrow=c(1,1),mar=c(4,1,4,1))
   draw_tree(results$IMISS065)
 }
 message("IBS trees saved in ",trial_dir)
