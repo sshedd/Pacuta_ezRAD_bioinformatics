@@ -5,7 +5,6 @@ library(ape)
 
 data_root <- path.expand("~/working/pacuta/dDocent_min_tlen_fixmate_Pacuta/PA_SNP_filtering")
 trial_dir <- file.path(data_root, "T05_SC0875_MAF001")
-group_file <- file.path(data_root, "T00_Baseline/Tech_replicates/05_technical_replicate_groups.tsv")
 
 vcfs <- c(Prethin="PA_12_SC0875_MAF001_FHET075_filtered.vcf.gz",
           Postthin="PA_13_SC0875_MAF001_thin1000.vcf.gz",
@@ -13,28 +12,24 @@ vcfs <- c(Prethin="PA_12_SC0875_MAF001_FHET075_filtered.vcf.gz",
           IMISS050="PA_14_SC0875_MAF001_imiss050.vcf.gz")
 expected_n <- c(258,258,256,246)
 expected_snp <- c(126096,12976,12976,12976)
-stopifnot(file.exists(group_file), all(file.exists(file.path(trial_dir,vcfs))))
+stopifnot(all(file.exists(file.path(trial_dir,vcfs))))
 
-# Read existing assignments; never infer replicate identity from suffixes.
-groups <- read.delim(group_file, check.names=FALSE, colClasses="character")
-print(head(groups,20))
-print(names(groups))
-# Identify columns by explicit header names; prompt if ambiguous.
-pick_column <- function(pattern, label) {
-  hits <- grep(pattern, names(groups), ignore.case=TRUE)
-  if(length(hits)==1L) return(hits)
-  if(!interactive()) stop("Specify the ",label," column.")
-  ans <- readline(paste0("Enter column name for ",label,": "))
-  stopifnot(ans %in% names(groups))
-  match(ans,names(groups))
-}
-sample_col <- pick_column("^(sample([._ ]?id)?|individual([._ ]?id)?|iid|id)$","sample ID")
-group_col <- pick_column("^(tr[._ ]?group|replicate[._ ]?group|group([._ ]?id)?|original|base([._ ]?id)?)$","replicate group")
-stopifnot(sample_col != group_col)
-assignments <- unique(data.frame(sample=trimws(groups[[sample_col]]),
-                                 group=trimws(groups[[group_col]])))
-assignments <- subset(assignments,!is.na(sample) & nzchar(sample) & !is.na(group) & nzchar(group))
+# Use the established TR grouping rule and explicit exclusions.
+# Read sample IDs from the actual pre-thinning VCF.
+ids <- system2("bcftools",c("query","-l",shQuote(file.path(trial_dir,vcfs[[1]]))),stdout=TRUE)
+stopifnot(is.null(attr(ids,"status")),length(ids)==expected_n[1],!anyDuplicated(ids))
+not_TR <- c("193_PA012","370_PA013","267_PA02","358_PA02",
+            "307_PA01","266_PA012","307_PA02")
+assignments <- data.frame(sample=ids,
+  group=sub("^([0-9]+_PA[0-9]{2})[0-9]*$","\\1",ids))
+assignments <- subset(assignments,!sample %in% not_TR)
+counts <- table(assignments$group)
+assignments <- subset(assignments,group %in% names(counts[counts>=2]))
+assignments <- assignments[order(assignments$group,assignments$sample),]
 stopifnot(nrow(assignments)>0,!anyDuplicated(assignments$sample))
+print(assignments)
+write.table(assignments,file.path(trial_dir,"PA_TR_T05_group_assignments.tsv"),
+            sep="\t",row.names=FALSE,quote=FALSE)
 group_map <- setNames(assignments$group,assignments$sample)
 group_names <- sort(unique(assignments$group))
 palette <- setNames(grDevices::hcl.colors(length(group_names),"Dark 3"),group_names)
